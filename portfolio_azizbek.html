@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Azizbek Erkinov — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#050812;--bg2:#0a0f1e;--bg3:#0f1628;
+  --card:#111827;--card2:#1a2235;
+  --cyan:#00d4ff;--cyan2:#00a8d4;
+  --purple:#7c3aed;--purple2:#a855f7;
+  --green:#10b981;--pink:#ec4899;
+  --yellow:#f59e0b;--orange:#f97316;
+  --text:#e2e8f0;--text2:#94a3b8;--text3:#64748b;
+  --border:rgba(255,255,255,0.07);
+  --glow-c:rgba(0,212,255,0.15);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Space Grotesk',sans-serif;
+  background:var(--bg);color:var(--text);
+  overflow-x:hidden;line-height:1.6;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--cyan2);border-radius:2px}
+
+/* NOISE OVERLAY */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:0.4;
+}
+
+/* GRID BACKGROUND */
+.grid-bg{
+  position:fixed;inset:0;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+  background-size:60px 60px;
+  pointer-events:none;z-index:0;
+}
+
+/* NAVBAR */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:0 2rem;
+  background:rgba(5,8,18,0.8);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  height:64px;
+}
+.nav-logo{
+  font-size:1.2rem;font-weight:700;
+  background:linear-gradient(135deg,var(--cyan),var(--purple2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  letter-spacing:-0.5px;
+}
+.nav-links{display:flex;gap:0.25rem}
+.nav-links a{
+  color:var(--text2);text-decoration:none;
+  font-size:0.85rem;font-weight:500;letter-spacing:0.3px;
+  padding:0.4rem 0.9rem;border-radius:6px;
+  transition:all 0.2s;
+}
+.nav-links a:hover{color:var(--cyan);background:rgba(0,212,255,0.08)}
+.nav-links a.active{color:var(--cyan);background:rgba(0,212,255,0.1)}
+
+/* SECTIONS */
+section{
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  padding:100px 2rem 60px;
+  position:relative;z-index:1;
+}
+.container{max-width:1100px;width:100%;margin:0 auto}
+
+/* ─── HERO ─── */
+#hero{
+  background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(0,212,255,0.06) 0%,transparent 70%),
+             radial-gradient(ellipse 60% 50% at 80% 50%,rgba(124,58,237,0.06) 0%,transparent 70%);
+}
+.hero-inner{display:flex;align-items:center;gap:4rem;flex-wrap:wrap}
+.hero-text{flex:1;min-width:300px}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);
+  border-radius:30px;padding:6px 16px;
+  font-size:0.8rem;color:var(--cyan);letter-spacing:0.5px;
+  margin-bottom:1.5rem;
+}
+.badge-dot{width:7px;height:7px;background:var(--cyan);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)}}
+.hero-name{
+  font-size:clamp(2.5rem,6vw,4.5rem);
+  font-weight:700;line-height:1.1;
+  letter-spacing:-2px;
+  margin-bottom:0.5rem;
+}
+.hero-name span{
+  background:linear-gradient(135deg,var(--cyan) 0%,var(--purple2) 50%,var(--pink) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-role{
+  font-size:1.1rem;color:var(--text2);
+  margin-bottom:1.5rem;font-weight:400;
+}
+.hero-role .role-tag{
+  display:inline-block;
+  background:rgba(124,58,237,0.15);border:1px solid rgba(124,58,237,0.3);
+  color:var(--purple2);border-radius:4px;
+  padding:2px 10px;font-size:0.85rem;margin:2px 3px;
+  font-family:'JetBrains Mono',monospace;
+}
+.hero-desc{
+  font-size:1rem;color:var(--text2);
+  max-width:500px;margin-bottom:2rem;line-height:1.8;
+}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+  padding:12px 24px;border-radius:10px;
+  font-size:0.9rem;font-weight:600;
+  text-decoration:none;transition:all 0.3s;
+  display:inline-flex;align-items:center;gap:8px;cursor:pointer;border:none;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--cyan),var(--purple));
+  color:#fff;
+  box-shadow:0 4px 20px rgba(0,212,255,0.25);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,212,255,0.35)}
+.btn-outline{
+  background:transparent;color:var(--text);
+  border:1px solid var(--border);
+}
+.btn-outline:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(0,212,255,0.05)}
+
+/* AVATAR / VISUAL */
+.hero-visual{
+  width:280px;height:280px;flex-shrink:0;
+  position:relative;
+}
+.avatar-ring{
+  width:280px;height:280px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--cyan),var(--purple),var(--pink));
+  padding:3px;animation:spin-ring 8s linear infinite;
+  position:absolute;inset:0;
+}
+@keyframes spin-ring{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.avatar-inner{
+  width:100%;height:100%;border-radius:50%;
+  background:var(--bg);
+  display:flex;align-items:center;justify-content:center;
+  font-size:6rem;
+  position:relative;
+}
+.avatar-orbit{
+  position:absolute;inset:-20px;border-radius:50%;
+  border:1px dashed rgba(0,212,255,0.2);
+  animation:spin-ring 12s linear infinite reverse;
+}
+.orbit-dot{
+  width:10px;height:10px;border-radius:50%;
+  background:var(--cyan);
+  position:absolute;top:0;left:50%;
+  transform:translate(-50%,-50%);
+  box-shadow:0 0 10px var(--cyan);
+}
+
+/* STATS */
+.hero-stats{
+  display:flex;gap:2rem;margin-top:2rem;flex-wrap:wrap;
+}
+.stat{text-align:center}
+.stat-num{
+  font-size:2rem;font-weight:700;
+  background:linear-gradient(135deg,var(--cyan),var(--purple2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.stat-label{font-size:0.75rem;color:var(--text3);text-transform:uppercase;letter-spacing:1px}
+
+/* ─── SECTION HEADERS ─── */
+.section-header{text-align:center;margin-bottom:3rem}
+.section-eyebrow{
+  font-size:0.8rem;color:var(--cyan);
+  letter-spacing:2px;text-transform:uppercase;
+  font-family:'JetBrains Mono',monospace;
+  margin-bottom:0.75rem;
+}
+.section-title{
+  font-size:clamp(1.8rem,4vw,2.8rem);
+  font-weight:700;letter-spacing:-1px;
+  line-height:1.2;
+}
+.section-title span{
+  background:linear-gradient(135deg,var(--cyan),var(--purple2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.section-desc{
+  color:var(--text2);max-width:550px;margin:0.75rem auto 0;
+  font-size:1rem;
+}
+
+/* ─── ABOUT ─── */
+#about{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.info-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:1.5rem;
+  transition:all 0.3s;
+}
+.info-card:hover{border-color:rgba(0,212,255,0.3);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,0.4)}
+.info-row{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 0;border-bottom:1px solid var(--border);
+}
+.info-row:last-child{border-bottom:none}
+.info-icon{
+  width:36px;height:36px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;flex-shrink:0;
+}
+.info-label{font-size:0.75rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px}
+.info-value{font-size:0.9rem;font-weight:500;color:var(--text)}
+
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.skill-chip{
+  background:var(--card2);border:1px solid var(--border);
+  border-radius:10px;padding:12px 14px;
+  display:flex;align-items:center;gap:10px;
+  transition:all 0.3s;cursor:default;
+}
+.skill-chip:hover{border-color:var(--cyan);background:rgba(0,212,255,0.05)}
+.skill-icon{font-size:1.2rem}
+.skill-name{font-size:0.85rem;font-weight:500}
+
+/* ─── KASBLAR ─── */
+#careers{background:var(--bg2)}
+.careers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.career-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:20px;padding:2rem;
+  position:relative;overflow:hidden;
+  transition:all 0.4s;text-align:center;
+}
+.career-card::before{
+  content:'';position:absolute;
+  inset:0;opacity:0;transition:opacity 0.4s;
+  border-radius:20px;
+}
+.career-card:nth-child(1)::before{background:radial-gradient(circle at 50% 0%,rgba(0,212,255,0.1),transparent 70%)}
+.career-card:nth-child(2)::before{background:radial-gradient(circle at 50% 0%,rgba(124,58,237,0.1),transparent 70%)}
+.career-card:nth-child(3)::before{background:radial-gradient(circle at 50% 0%,rgba(236,72,153,0.1),transparent 70%)}
+.career-card:hover{transform:translateY(-8px);border-color:rgba(255,255,255,0.15)}
+.career-card:hover::before{opacity:1}
+.career-icon{
+  font-size:3rem;margin-bottom:1rem;display:block;
+}
+.career-title{
+  font-size:1.2rem;font-weight:700;margin-bottom:0.5rem;
+}
+.career-desc{font-size:0.85rem;color:var(--text2);line-height:1.6}
+.career-tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:1rem}
+.tag{
+  font-size:0.72rem;padding:3px 10px;border-radius:20px;
+  font-family:'JetBrains Mono',monospace;
+}
+.tag-cyan{background:rgba(0,212,255,0.1);color:var(--cyan);border:1px solid rgba(0,212,255,0.2)}
+.tag-purple{background:rgba(168,85,247,0.1);color:var(--purple2);border:1px solid rgba(168,85,247,0.2)}
+.tag-pink{background:rgba(236,72,153,0.1);color:var(--pink);border:1px solid rgba(236,72,153,0.2)}
+.tag-green{background:rgba(16,185,129,0.1);color:var(--green);border:1px solid rgba(16,185,129,0.2)}
+
+/* ─── PROJECTS ─── */
+#projects{background:var(--bg)}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem}
+.project-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;overflow:hidden;
+  transition:all 0.4s;
+}
+.project-card:hover{transform:translateY(-6px);border-color:rgba(0,212,255,0.3);box-shadow:0 20px 50px rgba(0,0,0,0.5)}
+.project-thumb{
+  height:160px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:3.5rem;position:relative;overflow:hidden;
+}
+.project-thumb::before{
+  content:'';position:absolute;inset:0;
+  opacity:0.7;
+}
+.thumb-restaurant::before{background:linear-gradient(135deg,#1a0505,#2d0a00)}
+.thumb-shop::before{background:linear-gradient(135deg,#00150d,#002d1a)}
+.thumb-web::before{background:linear-gradient(135deg,#00051a,#000e2d)}
+.thumb-trade::before{background:linear-gradient(135deg,#0d0a00,#2d2000)}
+.thumb-food::before{background:linear-gradient(135deg,#1a000d,#2d0015)}
+.thumb-hotel::before{background:linear-gradient(135deg,#05001a,#0f002d)}
+.thumb-portfolio::before{background:linear-gradient(135deg,#001a1a,#002d2d)}
+.thumb-auto::before{background:linear-gradient(135deg,#1a0a00,#2d1500)}
+.project-thumb span{position:relative;z-index:1}
+.project-body{padding:1.25rem}
+.project-name{font-size:1rem;font-weight:600;margin-bottom:0.35rem}
+.project-desc{font-size:0.82rem;color:var(--text2);line-height:1.5;margin-bottom:0.75rem}
+.project-tech{display:flex;gap:6px;flex-wrap:wrap}
+
+/* ─── CONTACT ─── */
+#contact{background:var(--bg2);min-height:80vh}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:3rem;align-items:start}
+.contact-info p{color:var(--text2);line-height:1.8;margin-bottom:1.5rem}
+.social-links{display:flex;flex-direction:column;gap:12px}
+.social-link{
+  display:flex;align-items:center;gap:14px;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:14px 18px;
+  text-decoration:none;color:var(--text);
+  transition:all 0.3s;
+}
+.social-link:hover{transform:translateX(8px);border-color:var(--cyan);color:var(--cyan)}
+.social-link:hover .social-icon{background:rgba(0,212,255,0.15)}
+.social-icon{
+  width:40px;height:40px;border-radius:10px;
+  background:var(--card2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;transition:background 0.3s;flex-shrink:0;
+}
+.social-label{font-size:0.75rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px}
+.social-name{font-size:0.95rem;font-weight:500}
+.contact-form{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:20px;padding:2rem;
+}
+.form-title{font-size:1.2rem;font-weight:700;margin-bottom:1.5rem}
+.form-group{margin-bottom:1rem}
+.form-label{font-size:0.8rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;display:block}
+.form-input,.form-textarea{
+  width:100%;background:var(--bg3);border:1px solid var(--border);
+  border-radius:10px;padding:12px 14px;
+  color:var(--text);font-family:inherit;font-size:0.9rem;
+  outline:none;transition:border-color 0.3s;resize:vertical;
+}
+.form-input:focus,.form-textarea:focus{border-color:var(--cyan)}
+.form-textarea{min-height:100px}
+.btn-submit{width:100%;margin-top:0.5rem;justify-content:center}
+
+/* ─── FOOTER ─── */
+footer{
+  background:var(--bg);border-top:1px solid var(--border);
+  padding:2rem;text-align:center;
+  color:var(--text3);font-size:0.85rem;
+  position:relative;z-index:1;
+}
+footer span{
+  background:linear-gradient(135deg,var(--cyan),var(--purple2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  font-weight:600;
+}
+
+/* SCROLL INDICATOR */
+.scroll-indicator{
+  position:fixed;top:0;left:0;height:3px;
+  background:linear-gradient(90deg,var(--cyan),var(--purple2));
+  z-index:200;transition:width 0.1s;
+}
+
+/* CURSOR GLOW */
+.cursor-glow{
+  position:fixed;pointer-events:none;
+  width:400px;height:400px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(0,212,255,0.04) 0%,transparent 70%);
+  transform:translate(-50%,-50%);
+  z-index:0;transition:0.1s;
+}
+
+/* ANIMATIONS */
+.fade-in{opacity:0;transform:translateY(30px);transition:all 0.7s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+/* TERMINAL TEXT */
+.terminal{
+  font-family:'JetBrains Mono',monospace;
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:12px;padding:1.25rem;
+  font-size:0.82rem;line-height:1.8;
+  margin-top:1rem;
+}
+.terminal .t-green{color:var(--green)}
+.terminal .t-cyan{color:var(--cyan)}
+.terminal .t-purple{color:var(--purple2)}
+.terminal .t-yellow{color:var(--yellow)}
+.t-cursor{
+  display:inline-block;width:8px;height:14px;
+  background:var(--cyan);margin-left:2px;
+  animation:blink 1s infinite;vertical-align:middle;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;
+  width:1px;background:linear-gradient(to bottom,var(--cyan),var(--purple));
+}
+.timeline-item{
+  position:relative;margin-bottom:1.5rem;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1rem 1.25rem;
+  transition:all 0.3s;
+}
+.timeline-item:hover{border-color:rgba(0,212,255,0.3);transform:translateX(6px)}
+.timeline-item::before{
+  content:'';position:absolute;
+  left:-2rem;top:50%;transform:translateY(-50%);
+  width:8px;height:8px;border-radius:50%;
+  background:var(--cyan);box-shadow:0 0 8px var(--cyan);
+}
+.timeline-year{
+  font-size:0.75rem;color:var(--cyan);
+  font-family:'JetBrains Mono',monospace;margin-bottom:4px;
+}
+.timeline-title{font-size:0.95rem;font-weight:600}
+.timeline-sub{font-size:0.8rem;color:var(--text2)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:0 1rem}
+  .nav-links a{padding:0.4rem 0.6rem;font-size:0.78rem}
+  section{padding:90px 1rem 50px}
+  .about-grid,.careers-grid,.contact-grid{grid-template-columns:1fr}
+  .hero-inner{flex-direction:column;gap:2rem;text-align:center}
+  .hero-desc{margin:0 auto 2rem}
+  .hero-btns{justify-content:center}
+  .hero-visual{margin:0 auto}
+  .hero-stats{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+<div class="scroll-indicator" id="scrollBar"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">AZ.DEV</div>
+  <div class="nav-links">
+    <a href="#hero" class="active">Bosh sahifa</a>
+    <a href="#about">Haqida</a>
+    <a href="#careers">Kasblar</a>
+    <a href="#projects">Loyihalar</a>
+    <a href="#contact">Aloqa</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-text fade-in">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          Hozir faol — Yangi loyihalar qabul qilinadi
+        </div>
+        <div class="hero-name">
+          Salom, men<br><span>Azizbek Erkinov</span>
+        </div>
+        <div class="hero-role">
+          <span class="role-tag">Dasturchi</span>
+          <span class="role-tag">Trader</span>
+          <span class="role-tag">YouTuber</span>
+        </div>
+        <p class="hero-desc">
+          Xorazm viloyati, Xiva tumani — 15 yoshli innovator. 
+          Restoran, do'kon va biznes saytlari, moliyaviy tahlil va 
+          YouTube kontent yaratuvchi.
+        </p>
+        <div class="hero-btns">
+          <a href="#projects" class="btn btn-primary">
+            <span>🚀</span> Loyihalarni ko'rish
+          </a>
+          <a href="#contact" class="btn btn-outline">
+            <span>💬</span> Bog'lanish
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-num" data-count="10">0</div>
+            <div class="stat-label">Loyihalar</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num" data-count="3">0</div>
+            <div class="stat-label">Kasb</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num" data-count="15">0</div>
+            <div class="stat-label">Yosh</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num" data-count="2">0</div>
+            <div class="stat-label">Yil tajriba</div>
+          </div>
+        </div>
+        <div class="terminal" style="margin-top:1.5rem">
+          <span class="t-cyan">~/portfolio</span> <span class="t-green">$</span> <span id="typingText"></span><span class="t-cursor"></span>
+        </div>
+      </div>
+      <div class="hero-visual fade-in">
+        <div class="avatar-ring">
+          <div class="avatar-inner">💻
+            <div class="avatar-orbit"><div class="orbit-dot"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow">// men haqimda</div>
+      <h2 class="section-title">Kim men <span>bo'laman?</span></h2>
+      <p class="section-desc">Xiva tumanidan chiqqan yosh dasturchi va texnologiya ishqibozi</p>
+    </div>
+    <div class="about-grid">
+      <div class="fade-in">
+        <div class="info-card" style="margin-bottom:1.5rem">
+          <div class="info-row">
+            <div class="info-icon" style="background:rgba(0,212,255,0.1)">👤</div>
+            <div>
+              <div class="info-label">To'liq ism</div>
+              <div class="info-value">Erkinov Azizbek</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon" style="background:rgba(124,58,237,0.1)">📅</div>
+            <div>
+              <div class="info-label">Tug'ilgan sana</div>
+              <div class="info-value">2011 yil — 15 yoshda</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon" style="background:rgba(16,185,129,0.1)">📍</div>
+            <div>
+              <div class="info-label">Manzil</div>
+              <div class="info-value">Xorazm vil., Xiva tumani</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon" style="background:rgba(245,158,11,0.1)">🎓</div>
+            <div>
+              <div class="info-label">Ta'lim</div>
+              <div class="info-value">8-sinf o'quvchisi</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon" style="background:rgba(236,72,153,0.1)">💼</div>
+            <div>
+              <div class="info-label">Mutaxassislik</div>
+              <div class="info-value">Dasturlash · Treyderliq · YouTube</div>
+            </div>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-year">2023</div>
+            <div class="timeline-title">Dasturlashni boshladim</div>
+            <div class="timeline-sub">HTML, CSS, JS o'rganish</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">2024</div>
+            <div class="timeline-title">Birinchi loyihalar</div>
+            <div class="timeline-sub">Restoran va do'kon saytlari</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">2024</div>
+            <div class="timeline-title">Treyderliq boshlandi</div>
+            <div class="timeline-sub">Moliyaviy bozorlar bilan tanishdim</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">2025</div>
+            <div class="timeline-title">YouTube — ronixuz</div>
+            <div class="timeline-sub">Texnologiya va kontent yaratish</div>
+          </div>
+        </div>
+      </div>
+      <div class="fade-in">
+        <h3 style="font-size:1rem;font-weight:600;margin-bottom:1rem;color:var(--text2);text-transform:uppercase;letter-spacing:1px;font-size:0.8rem">🔧 Ko'nikmalar</h3>
+        <div class="skills-grid">
+          <div class="skill-chip"><span class="skill-icon">🌐</span><span class="skill-name">HTML / CSS</span></div>
+          <div class="skill-chip"><span class="skill-icon">⚡</span><span class="skill-name">JavaScript</span></div>
+          <div class="skill-chip"><span class="skill-icon">📱</span><span class="skill-name">Responsive dizayn</span></div>
+          <div class="skill-chip"><span class="skill-icon">📊</span><span class="skill-name">Trading analiz</span></div>
+          <div class="skill-chip"><span class="skill-icon">🎬</span><span class="skill-name">Video montaj</span></div>
+          <div class="skill-chip"><span class="skill-icon">🎨</span><span class="skill-name">UI/UX dizayn</span></div>
+          <div class="skill-chip"><span class="skill-icon">🗄️</span><span class="skill-name">Backend asoslari</span></div>
+          <div class="skill-chip"><span class="skill-icon">📈</span><span class="skill-name">SEO & Marketing</span></div>
+        </div>
+        <div class="info-card" style="margin-top:1.5rem">
+          <p style="font-size:0.9rem;color:var(--text2);line-height:1.8;margin-bottom:1rem">
+            Men Xiva tumanidan chiqqan 15 yoshli yosh dasturchi. Maktabda o'qish bilan birga 
+            veb-saytlar yaratish, moliyaviy bozorlarni tahlil qilish va YouTube uchun kontent 
+            yaratish bilan shug'ullanaman.
+          </p>
+          <p style="font-size:0.9rem;color:var(--text2);line-height:1.8">
+            Mening maqsadim — Uzbekistondagi eng yosh va iqtidorli texnologiya mutaxassislaridan 
+            biri bo'lish va o'z bilimlarini boshqalar bilan ulashish.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAREERS -->
+<section id="careers">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow">// kasb-hunar</div>
+      <h2 class="section-title">Mening <span>kasblarim</span></h2>
+      <p class="section-desc">Uch sohada faoliyat yuritaman va har birida rivojlanib boraman</p>
+    </div>
+    <div class="careers-grid fade-in">
+      <div class="career-card">
+        <span class="career-icon">💻</span>
+        <div class="career-title">Dasturchi</div>
+        <p class="career-desc">
+          Veb-saytlar va veb-ilovalar yaratish. Restoran, do'kon, biznes va shaxsiy portfolio saytlar.
+          Zamonaviy dizayn va sifatli kod.
+        </p>
+        <div class="career-tags">
+          <span class="tag tag-cyan">HTML</span>
+          <span class="tag tag-cyan">CSS</span>
+          <span class="tag tag-cyan">JavaScript</span>
+          <span class="tag tag-green">Loyihalar</span>
+        </div>
+      </div>
+      <div class="career-card">
+        <span class="career-icon">📈</span>
+        <div class="career-title">Trader</div>
+        <p class="career-desc">
+          Moliyaviy bozorlarni tahlil qilish va savdo strategiyalari ishlab chiqish.
+          Texnik tahlil va risk boshqaruvi.
+        </p>
+        <div class="career-tags">
+          <span class="tag tag-purple">Forex</span>
+          <span class="tag tag-purple">Crypto</span>
+          <span class="tag tag-purple">Texnik tahlil</span>
+        </div>
+      </div>
+      <div class="career-card">
+        <span class="career-icon">🎥</span>
+        <div class="career-title">YouTuber</div>
+        <p class="career-desc">
+          <strong>ronixuz</strong> kanalida texnologiya, dasturlash va hayot haqida kontent yarataman.
+          Foydali va qiziqarli videolar.
+        </p>
+        <div class="career-tags">
+          <span class="tag tag-pink">YouTube</span>
+          <span class="tag tag-pink">Kontent</span>
+          <span class="tag tag-pink">ronixuz</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow">// loyihalar</div>
+      <h2 class="section-title">Amalga oshirilgan <span>loyihalar</span></h2>
+      <p class="section-desc">Haqiqiy mijozlar uchun yaratilgan zamonaviy veb-saytlar</p>
+    </div>
+    <div class="projects-grid fade-in">
+      <div class="project-card">
+        <div class="project-thumb thumb-restaurant"><span>🍽️</span></div>
+        <div class="project-body">
+          <div class="project-name">Restoran saytlari</div>
+          <p class="project-desc">Bir nechta restoran uchun zamonaviy menyu, bron va online buyurtma tizimlari</p>
+          <div class="project-tech">
+            <span class="tag tag-cyan">HTML/CSS</span>
+            <span class="tag tag-purple">JS</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb thumb-shop"><span>🛒</span></div>
+        <div class="project-body">
+          <div class="project-name">Do'kon veb-saytlari</div>
+          <p class="project-desc">Mahalliy do'konlar uchun mahsulot ko'rsatish, katalog va buyurtma tizimi</p>
+          <div class="project-tech">
+            <span class="tag tag-cyan">HTML/CSS</span>
+            <span class="tag tag-green">JS</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb thumb-web"><span>🌐</span></div>
+        <div class="project-body">
+          <div class="project-name">Biznes saytlari</div>
+          <p class="project-desc">Kompaniyalar va yakka tartibdagi tadbirkorlar uchun professional landing page</p>
+          <div class="project-tech">
+            <span class="tag tag-cyan">HTML</span>
+            <span class="tag tag-purple">CSS</span>
+            <span class="tag tag-pink">JS</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb thumb-trade"><span>📊</span></div>
+        <div class="project-body">
+          <div class="project-name">Trading Dashboard</div>
+          <p class="project-desc">Moliyaviy bozorlar tahlili uchun shaxsiy dashboard va ko'rsatkichlar</p>
+          <div class="project-tech">
+            <span class="tag tag-purple">JS</span>
+            <span class="tag tag-green">Charts</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb thumb-food"><span>🍕</span></div>
+        <div class="project-body">
+          <div class="project-name">Food Delivery UI</div>
+          <p class="project-desc">Ovqat yetkazib berish xizmati uchun zamonaviy interfeys va buyurtma jarayoni</p>
+          <div class="project-tech">
+            <span class="tag tag-cyan">HTML</span>
+            <span class="tag tag-pink">CSS Animation</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb thumb-hotel"><span>🏨</span></div>
+        <div class="project-body">
+          <div class="project-name">Mehmonxona saytlari</div>
+          <p class="project-desc">Mehmonxona va turizm uchun bron tizimi, xona ko'rsatish va narxlar</p>
+          <div class="project-tech">
+            <span class="tag tag-cyan">HTML/CSS</span>
+            <span class="tag tag-purple">JS</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb thumb-portfolio"><span>🎨</span></div>
+        <div class="project-body">
+          <div class="project-name">Portfolio saytlari</div>
+          <p class="project-desc">Turli mutaxassislar uchun shaxsiy portfolio va CV saytlari</p>
+          <div class="project-tech">
+            <span class="tag tag-cyan">HTML</span>
+            <span class="tag tag-green">CSS</span>
+            <span class="tag tag-purple">JS</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb thumb-auto"><span>🚗</span></div>
+        <div class="project-body">
+          <div class="project-name">Avtosalon saytlari</div>
+          <p class="project-desc">Avtomobil sotuvi uchun filtr, qidirish va batafsil ma'lumot sahifalari</p>
+          <div class="project-tech">
+            <span class="tag tag-cyan">HTML/CSS</span>
+            <span class="tag tag-pink">JS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow">// aloqa</div>
+      <h2 class="section-title">Men bilan <span>bog'laning</span></h2>
+      <p class="section-desc">Loyiha, hamkorlik yoki shunchaki suhbat uchun yozing!</p>
+    </div>
+    <div class="contact-grid">
+      <div class="fade-in">
+        <p class="contact-info" style="color:var(--text2);line-height:1.8;margin-bottom:1.5rem">
+          Yangi loyiha, hamkorlik yoki savollaringiz bo'lsa, 
+          quyidagi ijtimoiy tarmoqlar orqali men bilan bog'laning. 
+          Odatda 24 soat ichida javob beraman.
+        </p>
+        <div class="social-links">
+          <a href="https://t.me/+VCUAcUPQFME4MWZi" target="_blank" class="social-link">
+            <div class="social-icon">✈️</div>
+            <div>
+              <div class="social-label">Telegram</div>
+              <div class="social-name">@azizbek_dasturchi</div>
+            </div>
+          </a>
+          <a href="https://www.instagram.com/azizbek0344" target="_blank" class="social-link">
+            <div class="social-icon">📸</div>
+            <div>
+              <div class="social-label">Instagram</div>
+              <div class="social-name">@azizbek0344</div>
+            </div>
+          </a>
+          <a href="https://www.youtube.com/@ronixuz" target="_blank" class="social-link">
+            <div class="social-icon">▶️</div>
+            <div>
+              <div class="social-label">YouTube</div>
+              <div class="social-name">ronixuz</div>
+            </div>
+          </a>
+          <div class="social-link" style="cursor:default">
+            <div class="social-icon">📍</div>
+            <div>
+              <div class="social-label">Manzil</div>
+              <div class="social-name">Xorazm, Xiva tumani, O'zbekiston</div>
+            </div>
+          </div>
+          <div class="social-link" style="cursor:default">
+            <div class="social-icon">🎓</div>
+            <div>
+              <div class="social-label">Ta'lim</div>
+              <div class="social-name">8-sinf o'quvchisi • 2011 yil</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="fade-in">
+        <div class="contact-form">
+          <div class="form-title">💌 Xabar yuborish</div>
+          <div class="form-group">
+            <label class="form-label">Ismingiz</label>
+            <input type="text" class="form-input" placeholder="Ism Familiya">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Telegram / Telefon</label>
+            <input type="text" class="form-input" placeholder="@username yoki +998...">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Xabar mavzusi</label>
+            <input type="text" class="form-input" placeholder="Loyiha, savol, hamkorlik...">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Xabar</label>
+            <textarea class="form-textarea" placeholder="Batafsil yozing..."></textarea>
+          </div>
+          <a href="https://t.me/+VCUAcUPQFME4MWZi" target="_blank" class="btn btn-primary btn-submit">
+            <span>✈️</span> Telegram orqali yuborish
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>Azizbek Erkinov</span> — Barcha huquqlar himoyalangan</p>
+  <p style="margin-top:6px;font-size:0.75rem">
+    Xorazm viloyati, Xiva tumani · 
+    <a href="https://t.me/+VCUAcUPQFME4MWZi" style="color:var(--cyan);text-decoration:none">Telegram</a> · 
+    <a href="https://www.instagram.com/azizbek0344" style="color:var(--pink);text-decoration:none">Instagram</a> · 
+    <a href="https://www.youtube.com/@ronixuz" style="color:#ff4444;text-decoration:none">YouTube</a>
+  </p>
+</footer>
+
+<script>
+// Cursor glow
+const glow = document.getElementById('cursorGlow');
+document.addEventListener('mousemove', e => {
+  glow.style.left = e.clientX + 'px';
+  glow.style.top = e.clientY + 'px';
+});
+
+// Scroll bar
+window.addEventListener('scroll', () => {
+  const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+  document.getElementById('scrollBar').style.width = pct + '%';
+  
+  // Active nav
+  const sections = document.querySelectorAll('section[id]');
+  sections.forEach(s => {
+    const top = s.getBoundingClientRect().top;
+    if(top <= 100 && top > -s.offsetHeight + 100){
+      document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+      const link = document.querySelector(`.nav-links a[href="#${s.id}"]`);
+      if(link) link.classList.add('active');
+    }
+  });
+});
+
+// Fade in on scroll
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting) e.target.classList.add('visible');
+  });
+},{threshold:0.1});
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Counter animation
+const counters = document.querySelectorAll('[data-count]');
+const countObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      const target = +e.target.dataset.count;
+      let current = 0;
+      const step = target / 40;
+      const timer = setInterval(() => {
+        current += step;
+        if(current >= target){current = target; clearInterval(timer);}
+        e.target.textContent = Math.floor(current) + '+';
+      }, 30);
+      countObs.unobserve(e.target);
+    }
+  });
+},{threshold:0.5});
+counters.forEach(c => countObs.observe(c));
+
+// Typing animation
+const lines = [
+  'whoami',
+  'Azizbek Erkinov — Developer',
+  'cat skills.txt',
+  'HTML · CSS · JavaScript · Trading · YouTube',
+  'ls projects/',
+  'restoran/ dukon/ portfolio/ business/',
+  'echo "Keling, birga ishlaylik! 🚀"'
+];
+let lineIndex = 0, charIndex = 0, isDeleting = false;
+function type(){
+  const el = document.getElementById('typingText');
+  if(!el) return;
+  const line = lines[lineIndex];
+  if(!isDeleting){
+    el.textContent = line.slice(0, charIndex++);
+    if(charIndex > line.length){
+      isDeleting = true;
+      setTimeout(type, 2000);
+      return;
+    }
+  } else {
+    el.textContent = line.slice(0, charIndex--);
+    if(charIndex < 0){
+      isDeleting = false;
+      lineIndex = (lineIndex + 1) % lines.length;
+      setTimeout(type, 300);
+      return;
+    }
+  }
+  setTimeout(type, isDeleting ? 40 : 60);
+}
+type();
+
+// Trigger initial fade
+setTimeout(() => {
+  document.querySelectorAll('.fade-in').forEach(el => {
+    if(el.getBoundingClientRect().top < window.innerHeight)
+      el.classList.add('visible');
+  });
+}, 100);
+</script>
+</body>
+</html>
